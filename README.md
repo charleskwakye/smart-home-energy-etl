@@ -205,9 +205,7 @@ This project fulfills all internship requirements:
 - Cleaned data exported as CSV
 - Well-commented code throughout
 
-## Data Visualization Dashboards
-
-### Microsoft Fabric & Power BI Analytics
+## Microsoft Fabric & Power BI Analytics
 
 After processing the data in Databricks, I connected directly to my Delta tables through Microsoft Fabric's Lakehouse architecture to build an interactive business intelligence dashboard.
 
