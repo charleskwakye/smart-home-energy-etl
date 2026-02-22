@@ -219,6 +219,12 @@ Rather than moving data or building a complex new schema, I leveraged the aggreg
 - Created relationships bridging DIM_DATE to daily and sub-meter tables for cross-filtering
 - Kept `agg_hourly_metrics` disconnected for independent time-of-day analysis
 
+#### Semantic Model Diagram
+
+![Semantic Model](docs/semantic_model_diagram.png)
+
+**Note:** This is not a traditional star or snowflake schema. The model connects directly to Delta tables from the Databricks Lakehouse, with additional DAX measures layered on top for business logic.
+
 **DAX Development Focus:**
 A major focus was solving a data quality issue: the dataset's three sub-meters do not track the entire house. I wrote custom DAX to calculate **Unmetered Consumption** (Total Household Energy - Sum of Sub-Meters). Other key measures included:
 - Calculating the most common peak hour using statistical mode (SUMMARIZE, MAXX)
