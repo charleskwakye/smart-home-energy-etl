@@ -205,11 +205,59 @@ This project fulfills all internship requirements:
 - Cleaned data exported as CSV
 - Well-commented code throughout
 
+## Data Visualization Dashboards
+
+### Microsoft Fabric & Power BI Analytics
+
+After processing the data in Databricks, I connected directly to my Delta tables through Microsoft Fabric's Lakehouse architecture to build an interactive business intelligence dashboard.
+
+### Data Modeling & DAX
+
+Rather than moving data or building a complex new schema, I leveraged the aggregated tables already created in my Gold layer (`agg_daily_metrics`, `agg_hourly_metrics`, `agg_submeter_metrics`).
+
+- Established a semantic model by building a custom Date Dimension (DIM_DATE) using DAX
+- Created relationships bridging DIM_DATE to daily and sub-meter tables for cross-filtering
+- Kept `agg_hourly_metrics` disconnected for independent time-of-day analysis
+
+**DAX Development Focus:**
+A major focus was solving a data quality issue: the dataset's three sub-meters do not track the entire house. I wrote custom DAX to calculate **Unmetered Consumption** (Total Household Energy - Sum of Sub-Meters). Other key measures included:
+- Calculating the most common peak hour using statistical mode (SUMMARIZE, MAXX)
+- Calculating weekend vs. weekday variances
+
+### The Interactive Dashboard
+
+I designed a 3-page Power BI report to directly answer the business questions posed in the project assignment.
+
+#### Page 1: Executive Overview
+![Executive Overview](docs/executive_overview.png)
+
+**What it shows:** Top-level KPIs (Total kWh, Daily Averages), a 4-year daily consumption trend line, and percentage gauges showing the exact share of energy each appliance uses.
+
+**Project Purpose Solved:** Understand day-wise variations & off-peak patterns. The dashboard clearly visualizes seasonal day-to-day shifts and calculates a +17.9% higher consumption variance on weekends compared to weekdays.
+
+#### Page 2: Temporal Patterns
+![Temporal Patterns](docs/temporal_patterns.png)
+
+**What it shows:** Hourly bar charts showing the daily consumption curve, current intensity, voltage stability, and a table isolating the Top 10 Highest Consumption Days.
+
+**Project Purpose Solved:** Identify peak load hours. The visuals explicitly identify 20:00 (8:00 PM) as the household's absolute peak load hour, with evening usage running up to 3x higher than early morning baseline hours.
+
+#### Page 3: Appliance Breakdown
+![Appliance Breakdown](docs/appliance_breakdown.png)
+
+**What it shows:** Smooth, aggregated 100% stacked area and column charts proving how the household's energy usage is distributed across specific appliances versus the rest of the house over time.
+
+**Project Purpose Solved:** Analyze kitchen, laundry, and water heating consumption. The dashboard reveals that while the Water Heater/AC is the largest tracked appliance (35.5%), over 50% of the home's total energy is actually unmetered (lights, standard wall outlets, untracked electronics), highlighting a massive gap in the physical sub-metering setup.
+
+### Key Business Insights
+
+- **The 8 PM Spike:** Energy usage follows a steep "duck curve," peaking consistently at 8 PM.
+- **Weekend Surge:** The household distinctively uses more electricity on weekends (+17.9%).
+- **The Unmetered Gap:** Over half of the household's energy footprint is invisible to the current sub-meters, proving a strong business case for installing additional tracking for lighting and general electronics.
+- **Seasonality:** Time-series tracking shows clear winter consumption peaks, directly tying energy spikes to cold-weather heating demands.
+
 ## Future Extensions
 
-This project can be extended later with:
-
-- Data visualization dashboards
 - Demand forecasting models
 
 ## Notes
