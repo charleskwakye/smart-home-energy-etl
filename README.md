@@ -34,6 +34,25 @@ The dataset tracks:
 
 The diagram shows how data flows from the raw source through three layers: Bronze (raw), Silver (cleaned), and Gold (summary tables).
 
+### Environment Setup
+
+**File**: `config/setup.ipynb`
+
+This notebook initializes the ETL infrastructure and must be run first.
+
+**Infrastructure Setup:**
+- Creates catalog: `energy_demand_catalog`
+- Creates schema based on selected environment (dev or prod)
+- Creates volume for file storage
+
+**Variables Defined:**
+- Table names and full paths for all layers (bronze, silver, gold)
+- Storage paths for data and checkpoints
+- Source data URL
+
+**Environment Selection:**
+- Use the dropdown widget to toggle between dev and prod environments
+
 ### Bronze Layer
 
 **File**: `notebooks/01_bronze.ipynb`
@@ -138,31 +157,6 @@ energy-demand-etl/
 └── README.md                    # This file
 ```
 
-## How to Run
-
-### Step 1: Setup
-Run `config/setup.ipynb` first. This creates:
-- A catalog called `energy_demand_catalog`
-- A volume for storing files
-- Table name variables
-
-Choose environment (dev or prod) using the dropdown widget at the top of the notebook.
-
-### Step 2: Bronze Layer
-Run `notebooks/01_bronze.ipynb`
-
-This downloads and stores the raw data.
-
-### Step 3: Silver Layer  
-Run `notebooks/02_silver.ipynb`
-
-This cleans the data and creates the silver table.
-
-### Step 4: Gold Layer
-Run `notebooks/03_gold.ipynb`
-
-This creates the three summary tables and shows sample data from each.
-
 ## What You Get
 
 After running all notebooks, you will have:
@@ -221,7 +215,6 @@ This project can be extended later with:
 ## Notes
 
 - The pipeline runs in batch mode (not streaming)
-- Environment can be toggled between dev and prod
 - Data is downloaded once and reused in dev mode
 - All column names use snake_case format
 
